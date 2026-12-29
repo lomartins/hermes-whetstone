@@ -41,7 +41,13 @@ class PublishTests(unittest.TestCase):
         rel = repo / 'tests' / 'test_fixture.py'
         rel.parent.mkdir()
         (rel.parent / '__init__.py').touch()
-        good = 'import unittest\nclass Test(unittest.TestCase):\n    def test_pass(self): self.assertTrue(True)\n'
+        (repo / 'fixture_marker.py').write_text('EXPECTED = True\n')
+        good = ('import os, subprocess, sys, unittest\n'
+                'class Test(unittest.TestCase):\n'
+                '    def test_pass(self):\n'
+                '        self.assertEqual(os.environ.get("WHETSTONE_NO_NESTED_SANDBOX"), "1")\n'
+                '        subprocess.run([sys.executable, "-c", "import fixture_marker"], check=True)\n'
+                '        self.assertTrue(True)\n')
         rel.write_text(good)
         git('add', '.')
         git('commit', '-qm', 'test: passing fixture')

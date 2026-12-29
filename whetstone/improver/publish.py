@@ -147,12 +147,12 @@ def _test_tree(repo, obj, *, tree=False, timeout=120):
         with tempfile.TemporaryDirectory(prefix='whetstone-verify-') as temp:
             checkout = Path(temp) / 'checkout'
             _clean_checkout(repo, checkout, deadline, **({'tree': obj} if tree else {'commit': obj}))
-            script = ('import sys, unittest; sys.path.insert(0, "/checkout"); '
+            script = ('import os, sys, unittest; os.chdir("/checkout"); '
+                      'os.environ["WHETSTONE_NO_NESTED_SANDBOX"] = "1"; sys.path.insert(0, "/checkout"); '
                       'suite = unittest.defaultTestLoader.discover("/checkout/tests", top_level_dir="/checkout"); '
                       'result = unittest.TextTestRunner().run(suite); '
                       'sys.exit(not (result.testsRun > len(result.skipped) and result.wasSuccessful()))')
             argv = sandbox_argv(['/usr/bin/python3', '-I', '-S', '-B', '-c', script], checkout=checkout)
-            argv[1:1] = ['--setenv', 'WHETSTONE_NO_NESTED_SANDBOX', '1']
             result = capture(argv, timeout=deadline - time.monotonic(), max_output=256 << 10)
             return result.error_class is None and result.returncode == 0
     except (OSError, ValueError, TimeoutError):
