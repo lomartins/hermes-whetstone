@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- Refuse SQLite older than 3.42 with a clear message. Document the SQLite and Bubblewrap minimum versions and test on them.
+- Refuse SQLite older than 3.46.1 with a clear message. Document the SQLite and Bubblewrap minimum versions and test on them.
 
 ## 0.1.0 — first public release
 

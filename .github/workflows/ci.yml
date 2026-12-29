@@ -7,7 +7,7 @@ permissions:
 
 jobs:
   check:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 10
     strategy:
       fail-fast: false
@@ -22,7 +22,7 @@ jobs:
           python-version: ${{ matrix.python }}
       - name: Install sandbox test prerequisite
         run: sudo apt-get update && sudo apt-get install --yes bubblewrap
-      # Ubuntu 24.04 blocks unprivileged user namespaces, which Bubblewrap needs.
+      # Recent Ubuntu blocks unprivileged user namespaces, which Bubblewrap needs.
       # This changes only the disposable CI machine.
       - name: Allow user namespaces on this runner
         run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0

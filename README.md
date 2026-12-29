@@ -6,7 +6,7 @@ The memory graph is **experimental**, off by default, and still under evaluation
 
 ## Install
 
-On Linux, use Python 3.11–3.14 with SQLite 3.42 or newer and FTS5. Git is needed for repository checks; Bubblewrap 0.8 or newer is needed for sandboxed CLIs and exact-commit verification. From a checkout, use a virtual environment:
+On Linux, use Python 3.11–3.14 with SQLite 3.46.1 or newer and FTS5. Git is needed for repository checks; Bubblewrap 0.8 or newer is needed for sandboxed CLIs and exact-commit verification. From a checkout, use a virtual environment:
 
 ```sh
 python -m venv .venv

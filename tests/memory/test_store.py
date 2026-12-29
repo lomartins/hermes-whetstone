@@ -72,8 +72,8 @@ class StoreTests(unittest.TestCase):
 
     def test_old_sqlite_is_refused_before_creating_a_database(self):
         home = Path(self.tmp.name) / 'old'
-        with patch.object(sqlite3, 'sqlite_version_info', (3, 41, 2)):
-            with self.assertRaisesRegex(RuntimeError, r'SQLite 3\.42'):
+        with patch.object(sqlite3, 'sqlite_version_info', (3, 46, 0)):
+            with self.assertRaisesRegex(RuntimeError, r'SQLite 3\.46\.1'):
                 memory.Memory(home, owner_capability=OWNER['actor'])
         self.assertEqual(list(home.rglob('*.db*')) if home.exists() else [], [])
 

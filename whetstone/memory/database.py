@@ -27,9 +27,10 @@ def barrier(home, exclusive=False):
 
 
 def connect(path, schema, version):
-    # FTS5 secure-delete, which purge relies on, first shipped in SQLite 3.42.
-    if sqlite3.sqlite_version_info < (3, 42):
-        raise RuntimeError(f'the memory graph needs SQLite 3.42 or newer, found {sqlite3.sqlite_version}')
+    # Purge relies on FTS5 secure-delete. It exists since 3.42, but up to 3.46.0
+    # the index fails its own integrity check after a correction or a purge.
+    if sqlite3.sqlite_version_info < (3, 46, 1):
+        raise RuntimeError(f'the memory graph needs SQLite 3.46.1 or newer, found {sqlite3.sqlite_version}')
     fd = os.open(path, os.O_RDWR|os.O_CREAT|os.O_NOFOLLOW, 0o600)
     try:
         os.fchmod(fd,0o600)
