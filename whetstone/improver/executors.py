@@ -392,6 +392,26 @@ def _clean_checkout(repo, folder, deadline, *, commit=None, tree=None):
         target.chmod(0o700 if mode == '100755' else 0o600)
 
 
+def route_identity(result, requested, pins):
+    """Attribute an explicitly pinned invocation, not an unattested model ID.
+
+    The caller owns the fixed upstream mapping; never accept pins from a model.
+    A conflicting reported ID on a multiplexer invalidates that attribution.
+    """
+    if not result.ok or not _model(requested):
+        return None
+    reported = result.model != 'unverified'
+    if result.provider in ('claude', 'codex'):
+        vendor = VENDORS[result.provider]
+    elif result.provider == 'opencode' and requested.startswith('opencode-go/'):
+        vendor = pins.get(requested)
+        if not vendor or reported and result.model not in (requested, requested.split('/', 1)[1]):
+            return None
+    else:
+        return None
+    return vendor, result.model if reported else requested, 'reported' if reported else 'requested'
+
+
 def _login_ready(provider, raw, deadline):
     """Fail closed when a read-only OAuth credential may refresh in a run."""
     try:
