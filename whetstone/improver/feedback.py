@@ -22,6 +22,15 @@ VENDORS = frozenset({'anthropic', 'openai', 'openai-codex', 'google', 'antigravi
                      'openrouter', 'nous', 'ollama', 'deepseek', 'copilot', 'zai', 'other', 'unknown'})
 
 
+def feedback_counts(feedback):
+    """Count candidates separately from authority to act; never echo private text."""
+    signals = feedback['signals']
+    return {'signals': len(signals),
+            'negative': sum(s.get('polarity') == 'negative' for s in signals),
+            'direct_negative': sum(s.get('polarity') == 'negative' and s.get('hypothesis') is False for s in signals),
+            'eligible_groups': sum(g.get('proposal_eligible') is True for g in feedback['groups'])}
+
+
 def enum(value, choices):
     return value if isinstance(value, str) and value in choices else 'other' if value else 'unknown'
 
