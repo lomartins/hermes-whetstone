@@ -35,6 +35,10 @@ def error_class(text, fallback='other_error'):
 
 
 def _object(raw):
+    if raw and raw.startswith('<untrusted_tool_result source="') and raw.rstrip().endswith('</untrusted_tool_result>'):
+        header, sep, body = raw.partition('\n\n')
+        if sep and len(header) <= 1024 and re.fullmatch(r'<untrusted_tool_result source="[a-zA-Z0-9_.:-]+">\n[^<>\n]*', header):
+            raw = body.rstrip()[:-len('</untrusted_tool_result>')].rstrip()
     if raw and raw.lstrip().startswith('{'):
         try:
             data = json.loads(raw)
