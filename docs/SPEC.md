@@ -49,7 +49,6 @@ g.why(session_id=None, recall_id=None, node_id=None) -> dict
 g.correct(node_id, body, *, actor, reason) -> str      # supersedes, moves active edges and aliases, returns the new id
 g.retract(node_id, *, actor, reason) -> None           # hidden, still audited
 g.purge(node_id, *, actor, reason) -> None             # irreversible content erasure; the event keeps no content
-g.undo(event_seq, *, actor, reason) -> None
 g.verify() -> dict                                     # hash chain, orphans, FTS drift, weight range
 ```
 
@@ -68,7 +67,7 @@ Synthetic seeded datasets. The tuning split is committed; the held-out split is 
 
 ## 6. Planned Hermes plugin (not shipped)
 
-Proposed tools: `whetstone_recall`, `whetstone_why`, `whetstone_edit` (correct, retract, undo; never purge). Edits require the owner's request in the current turn. Automatic injection is not implemented.
+Proposed tools: `whetstone_recall`, `whetstone_why`, `whetstone_edit` (correct, retract; never purge). Edits require the owner's request in the current turn. Automatic injection is not implemented.
 
 ## 7. Improver (`whetstone/improver/`)
 
@@ -90,7 +89,7 @@ Detection from history, no model needed for the first pass:
 Asking, only in the owner's own chat:
 
 - One short question at a time, answerable in one tap or one line, about a specific recent result, and only when the answer could change something. Never a generic satisfaction survey.
-- At most one per day and three per week, never during an active task, never inside the owner's configured quiet hours. After two ignored questions in a row, stop asking for 14 days. The owner can switch it off.
+- At most one per day and three per week, never during an active task, never inside the owner's configured quiet hours. A question counts as ignored after 24 hours. After two ignored questions in a row, stop asking for 14 more days. The owner can switch it off.
 - The answer is stored as explicit evidence, and the next digest says what changed because of it.
 
 Risk tiers:
